@@ -77,8 +77,6 @@ Open http://localhost:3000
 
 ## Summary
 
-## Summary
-
 In this assignment I built a BMI calculator with Node.js and Express. First, I installed Node.js and fixed two setup problems: Windows could not find `node` because its folder was not in PATH, and PowerShell blocked `npm` because script execution was disabled. I solved both by adding the folder to PATH and changing the execution policy for my user.
 
 Then I created the Express server on port 3000 and enabled `express.urlencoded` to read form data from `req.body`. I made two routes: `GET /` shows the form, and `POST /calculate-bmi` validates the input (the values must be finite numbers greater than 0), calculates the BMI and returns the category. I learned that form values arrive as strings, and that `Number('')` returns `0`, so the check `> 0` is needed.
