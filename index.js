@@ -36,6 +36,7 @@ function getCategory(bmi) {
   if (bmi < 25) return { label: 'Normal weight', cssClass: 'normal' };
   if (bmi < 30) return { label: 'Overweight', cssClass: 'overweight' };
   return { label: 'Obese', cssClass: 'obese' };
+  
 }
 
 app.get('/', (req, res) => {
@@ -50,11 +51,12 @@ app.post('/calculate-bmi', (req, res) => {
     return res.status(400).send(page(`
       <p class="message error">Please enter positive numbers for weight and height.</p>
       ${form}`));
+      console.log(bmi);
   }
 
-  const heightM = heightCm / 100;
-  const bmi = weight / (heightM ** 2);
-  const { label, cssClass } = getCategory(bmi);
+const heightM = heightCm / 100;
+const bmi = Number((weight / (heightM ** 2)).toFixed(1));
+const { label, cssClass } = getCategory(bmi);
 
   res.send(page(`
     <div class="result ${cssClass}">
